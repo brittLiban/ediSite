@@ -41,5 +41,11 @@ jobs:
           severity: HIGH,CRITICAL
           scanners: vuln
           exit-code: '1'
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: hawvaqa-caddy:latest
+          severity: HIGH,CRITICAL
+          scanners: vuln
+          exit-code: '1'
       - if: always()
         run: docker compose --env-file tests/local.env -p hawvaqa down -v

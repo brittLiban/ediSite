@@ -15,3 +15,9 @@ Run `npm run lint && npm run check && npm test && npm run build`. Follow [Testin
 - /about, /contact and /privacy
 
 Read [Architecture](ARCHITECTURE.md), [Design system](DESIGN_SYSTEM.md), [Content guide](CONTENT_GUIDE.md), [Security](SECURITY.md), [Accessibility](ACCESSIBILITY.md) and [SEO](SEO.md) before release.
+
+## Visual review
+
+[Home desktop](docs/home-1440.webp) · [Home mobile](docs/home-390.webp) · [FSMA desktop](docs/fsma-204-1440.webp) · [FSMA mobile](docs/fsma-204-390.webp)
+
+Full-page Chromium captures for all routes are archived by the Verify workflow. See [lab results](TESTING.md).

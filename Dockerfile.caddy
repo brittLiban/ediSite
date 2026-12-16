@@ -1,0 +1,9 @@
+FROM golang:1.27-alpine AS builder
+WORKDIR /src
+ENV CGO_ENABLED=0 GOMAXPROCS=2 GOMEMLIMIT=1250MiB
+RUN --mount=type=cache,target=/root/.cache/go-build --mount=type=cache,target=/go/pkg/mod go mod init hawva.local/proxy && \
+    go get github.com/caddyserver/caddy/v2/cmd/caddy@v2.11.9 github.com/smallstep/certificates@v0.31.0 go.step.sm/crypto@v0.95.0 && \
+    go build -trimpath -ldflags="-s -w" -o /caddy github.com/caddyserver/caddy/v2/cmd/caddy
+FROM caddy:2.11.9-alpine
+RUN apk upgrade --no-cache
+COPY --from=builder /caddy /usr/bin/caddy

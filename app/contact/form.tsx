@@ -10,6 +10,8 @@ export default function Form({ food }: { food: boolean }) {
   const status = useRef<HTMLParagraphElement>(null);
   return (
     <form
+      method="post"
+      action="/api/consult"
       onSubmit={async (e) => {
         e.preventDefault();
         if (busy) return;

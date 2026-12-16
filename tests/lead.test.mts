@@ -24,3 +24,5 @@ for (const [field, value] of Object.entries({
   );
 test("phone response needs number", () =>
   assert.ok(validate({ ...good, method: "Phone" }).phone));
+test("punctuation is not a phone number", () =>
+  assert.ok(validate({ ...good, phone: "-------" }).phone));

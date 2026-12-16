@@ -31,7 +31,8 @@ export function validate(data: Record<string, string>) {
     errors.method = "Choose phone or email.";
   if (
     (data.phone || data.method === "Phone") &&
-    !/^[+() .0-9-]{7,30}$/.test(data.phone)
+    (!/^[+() .0-9-]{7,30}$/.test(data.phone) ||
+      data.phone.replace(/\D/g, "").length < 7)
   )
     errors.phone = "Enter a phone number or select email.";
   return errors;

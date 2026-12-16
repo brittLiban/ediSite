@@ -106,14 +106,13 @@ test("form rejects foreign origins, bots, malformed data and excessive requests"
   request,
   browserName,
 }) => {
-  if (browserName !== "chromium") return;
   const send = (
     form: Record<string, string>,
     origin = "http://127.0.0.1:18773",
   ) =>
     request.post("/api/consult", {
       form,
-      headers: { origin, "x-real-ip": "qa" },
+      headers: { origin, "x-real-ip": "qa-" + browserName },
     });
   expect((await send({ name: "Sam" }, "https://example.org")).status()).toBe(
     403,

@@ -1,0 +1,45 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint && npm run check && npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: evidence/*.png
+          retention-days: 7
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose --env-file tests/local.env -p hawvaqa up --wait --build
+      - run: curl --fail http://127.0.0.1:18770/health
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: hawvaqa-web:latest
+          severity: HIGH,CRITICAL
+          scanners: vuln
+          exit-code: '1'
+      - if: always()
+        run: docker compose --env-file tests/local.env -p hawvaqa down -v

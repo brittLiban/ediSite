@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- Local pre-encoded responsive picture sources. */
 import { meta } from "../lib/site";
 import { services, pages } from "../lib/content";
 import { FAQ, CTA, Industries, Flow } from "./parts";

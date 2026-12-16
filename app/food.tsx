@@ -7,8 +7,8 @@ export default function Food() {
         <div>
           <small>FDA Food Traceability Rule</small>
           <h2>Which records follow your food?</h2>
-          <a className="btn" href="/contact?area=food">
-            Free readiness assessment ↗
+          <a className="btn" href="/fsma-204-assessment">
+            Take the free self-assessment ↗
           </a>
         </div>
         <div>

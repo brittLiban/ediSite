@@ -21,3 +21,9 @@ Read [Architecture](ARCHITECTURE.md), [Design system](DESIGN_SYSTEM.md), [Conten
 [Home desktop](docs/home-1440.webp) · [Home mobile](docs/home-390.webp) · [FSMA desktop](docs/fsma-204-1440.webp) · [FSMA mobile](docs/fsma-204-390.webp)
 
 Full-page Chromium captures for all routes are archived by the Verify workflow. See [lab results](TESTING.md).
+
+## Resources
+
+The [resource center](https://hawva.io/resources) includes four guides and four tools. Use /fsma-204-assessment for the private 12-question checker, /resources/edi-demo for the simulated shipment investigation, /resources/savings-calculator for monthly costs and /resources/sample-assessment for the illustrative report. The simulated PDF is also available at /sample-assessment.pdf.
+
+The self-assessment and calculator run locally in the browser. The checker loads pdf-lib on demand. Contact details and a preferred meeting window can be submitted separately. A short summary is included only by opt-in. The consultation is confirmed manually.

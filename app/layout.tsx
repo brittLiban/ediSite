@@ -25,6 +25,7 @@ export default async function Layout({
       <a href="/fsma-204">FSMA 204</a>
       <a href="/#services">Services</a>
       <a href="/industries">Industries</a>
+      <a href="/resources">Resources</a>
       <a href="/about">About</a>
     </>
   );

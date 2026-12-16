@@ -1,3 +1,4 @@
+import { toolsList, guides } from "./resources.ts";
 export const services = [
   [
     "fsma-204",
@@ -135,6 +136,10 @@ export const pages: Record<string, string[]> = {
     "Food traceability & enterprise integration",
     "Hawva helps businesses prepare for FSMA 204, manage EDI and vendor operations, connect existing systems and reduce costly supply chain errors.",
   ],
+  "fsma-204-assessment": [
+    "Free FSMA 204 readiness self-assessment",
+    "Check 12 technical traceability practices and download a personalized action plan. No email required.",
+  ],
   industries: [
     "Industries we serve",
     "Explore technical support for food producers, logistics teams, manufacturers and retail suppliers across the United States.",
@@ -155,6 +160,12 @@ export const pages: Record<string, string[]> = {
 for (const [key, name, desc] of services) pages[key] = [name, desc];
 for (const [key, name, desc] of sectors)
   pages["industries/" + key] = [name + " services", desc];
+pages.resources = [
+  "Hawva resource center",
+  "Free technical tools, a sample assessment and practical guides for food traceability, EDI, retailer requirements and supplier onboarding.",
+];
+for (const [k, n, d] of toolsList) pages[k] = [n, d];
+for (const [k, n, d] of guides) pages["resources/" + k] = [n, d];
 export const paths = Object.keys(pages);
 export const options = [
   "FSMA 204 readiness",

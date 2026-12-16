@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { pages, sectors, services } from "../lib/content";
 import { base } from "../lib/site";
 export async function Intro({ id }: { id: string }) {
-  const levels = ["", ...(id.includes("/") ? ["industries"] : []), id];
+  const levels = ["", ...(id.includes("/") ? [id.split("/")[0]] : []), id];
   const items = levels.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,

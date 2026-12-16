@@ -22,7 +22,7 @@ export default function Home() {
           </h1>
           <p>{pages[""][1]}</p>
           <div className="actions">
-            <a className="btn" href="/contact">
+            <a className="btn" href="/fsma-204-assessment">
               Get a Free Assessment <span>↗</span>
             </a>
             <a href="#services">

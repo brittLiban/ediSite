@@ -1,3 +1,4 @@
+import { Library } from "../resources/library";
 import { notFound } from "next/navigation";
 import { services, sectors, pages } from "../../lib/content";
 import { meta } from "../../lib/site";
@@ -20,6 +21,21 @@ export default async function Detail(p: Props) {
   return (
     <>
       <Intro id={id} />
+      {id.startsWith("resources") && <Library id={id} />}
+      {id === "edi" && (
+        <div className="wrap">
+          <a className="textlink" href="/resources/edi-demo">
+            Investigate a simulated ASN mismatch ↗
+          </a>
+        </div>
+      )}
+      {["automation", "chargebacks"].includes(id) && (
+        <div className="wrap">
+          <a className="textlink" href="/resources/savings-calculator">
+            Estimate operational costs ↗
+          </a>
+        </div>
+      )}
       {food && <Food />}
       {s && (
         <>
@@ -131,6 +147,13 @@ export default async function Detail(p: Props) {
         <section className="wrap split">
           <h2>How we use your information</h2>
           <div>
+            <h3>Interactive tools</h3>
+            <p>
+              The checker and calculator process your answers in your browser.
+              Downloading your personal report does not send answers to Hawva.
+              We receive a brief summary only if you choose to include it and
+              submit the consultation form.
+            </p>
             <h3>Consultation requests</h3>
             <p>
               We use the contact, company and project details you submit to

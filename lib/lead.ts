@@ -9,13 +9,14 @@ export const fields = {
   systems: "Existing systems",
   challenge: "Operational challenges",
   method: "Preferred contact method",
+  availability: "Preferred days, times and time zone",
 };
 export type Field = keyof typeof fields;
 export function validate(data: Record<string, string>) {
   const errors: Partial<Record<Field, string>> = {};
   for (const key of Object.keys(fields) as Field[]) {
     const v = data[key]?.trim() || "";
-    if (!v && !["systems", "challenge", "phone"].includes(key))
+    if (!v && !["systems", "challenge", "phone", "availability"].includes(key))
       errors[key] = "Please enter a value.";
     if (
       v.length > (key === "challenge" ? 1200 : 160) ||

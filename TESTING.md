@@ -2,7 +2,7 @@
 
 Use Node 24, npm ci and npm run build. Run npm run lint, npm run check, npm test and npm audit. Install browsers in a disposable runner with `npx playwright install --with-deps chromium firefox webkit`, then run `npm run e2e`. Use a clean workspace. The test harness copies assets into standalone output and starts Node on loopback 18773 and a local SMTP sink on 18772. Test mail is synthetic. Use only these local endpoints for abuse tests.
 
-Playwright checks paths from the registry, internal link destinations, canonicals, titles, descriptions, JSON-LD shape, sitemap, unknown routes, keyboard navigation, mail acceptance and error handling. Chromium checks 320, 375, 390, 768, 1024, 1440 and 1920px. Firefox and WebKit check 375 and 1440. Chromium saves 36 screenshots under evidence and runs axe at 390 and 1440. Review them visually before release. CI archives PNGs for seven days.
+Playwright checks paths from the registry, internal link destinations, canonicals, titles, descriptions, JSON-LD shape, sitemap, unknown routes, keyboard navigation, mail acceptance and error handling. Chromium checks 320, 375, 390, 768, 1024, 1440 and 1920px. Firefox and WebKit check 375 and 1440. Chromium saves 54 screenshots under evidence and runs axe at 390 and 1440. Review them visually before release. CI archives PNGs for seven days.
 
 For isolated container tests on a host without conflicting test ports or exported deployment variables use the following commands. Never mix the test project with production volumes.
 

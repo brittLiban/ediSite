@@ -2,11 +2,18 @@
 import { useState, useRef } from "react";
 import { options } from "../../lib/content";
 import { fields, Field } from "../../lib/lead";
-export default function Form({ food }: { food: boolean }) {
+export default function Form({
+  food,
+  summary,
+}: {
+  food: boolean;
+  summary?: string;
+}) {
   const [errors, set] = useState<Partial<Record<Field, string>>>({}),
     [message, say] = useState(""),
     [busy, wait] = useState(false),
     [sent, done] = useState(false);
+  const [include, share] = useState(false);
   const status = useRef<HTMLParagraphElement>(null);
   return (
     <form
@@ -20,10 +27,13 @@ export default function Form({ food }: { food: boolean }) {
         set({});
         say("Sending…");
         try {
+          const data = new FormData(f);
+          if (include && summary)
+            data.set("challenge", [summary, data.get("challenge")].join("\n"));
           const r = await fetch("/api/consult", {
             method: "POST",
             body: new URLSearchParams(
-              new FormData(f) as unknown as Record<string, string>,
+              data as unknown as Record<string, string>,
             ),
           });
           const d = await r.json();
@@ -53,7 +63,12 @@ export default function Form({ food }: { food: boolean }) {
         <>
           <input name="website" hidden tabIndex={-1} autoComplete="off" />
           {(Object.keys(fields) as Field[]).map((k) => {
-            const optional = ["challenge", "systems", "phone"].includes(k);
+            const optional = [
+              "challenge",
+              "systems",
+              "phone",
+              "availability",
+            ].includes(k);
             const props = {
               name: k,
               required: !optional,
@@ -75,7 +90,7 @@ export default function Form({ food }: { food: boolean }) {
                     ))}
                   </select>
                 ) : k === "challenge" ? (
-                  <textarea {...props} maxLength={1200} />
+                  <textarea {...props} maxLength={summary ? 800 : 1200} />
                 ) : (
                   <input
                     {...props}
@@ -99,6 +114,19 @@ export default function Form({ food }: { food: boolean }) {
               </label>
             );
           })}
+          {summary && (
+            <>
+              <label className="tick">
+                <input
+                  type="checkbox"
+                  checked={include}
+                  onChange={(e) => share(e.target.checked)}
+                />
+                Include the following summary in my request
+              </label>
+              <p>{summary}</p>
+            </>
+          )}
           <p>
             We use this information to respond to your request.{" "}
             <a href="/privacy">Privacy policy</a>

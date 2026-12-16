@@ -35,7 +35,7 @@ test("pages, navigation, metadata, accessibility and geometry", async ({
     for (const link of await page
       .locator("a")
       .evaluateAll((as) => as.map((a) => a.getAttribute("href") || "")))
-      if (link.startsWith("/"))
+      if (link.startsWith("/") && link !== "/sample-assessment.pdf")
         expect(paths).toContain(link.slice(1).split(/[?#]/)[0]);
     for (const width of browserName === "chromium"
       ? [320, 375, 390, 768, 1024, 1440, 1920]

@@ -1,0 +1,8 @@
+*
+!package*.json
+!tsconfig.json
+!next.config.mjs
+!proxy.ts
+!app
+!lib
+!public

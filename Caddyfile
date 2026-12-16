@@ -1,0 +1,15 @@
+{$DOMAIN} {
+ encode zstd gzip
+ header Strict-Transport-Security max-age=31536000
+ request_body {
+  max_size 16KB
+ }
+ @photos path *.webp
+ header @photos Cache-Control "public, max-age=86400"
+ reverse_proxy web:3000 {
+  header_up X-Real-IP {remote_host}
+ }
+}
+http://127.0.0.1:8080 {
+ reverse_proxy /health web:3000
+}

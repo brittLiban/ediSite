@@ -1,0 +1,40 @@
+{
+  "name": "hawva-web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mts",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "dev": "next dev -H 127.0.0.1",
+    "lint": "eslint app lib tests",
+    "check": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "next": "^16.5.2",
+    "nodemailer": "^10.6.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "lighthouse": "^13.8.0",
+    "prettier": "^3.10.3",
+    "smtp-server": "^3.21.12",
+    "typescript": "^5.9.3"
+  }
+}

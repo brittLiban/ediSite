@@ -41,8 +41,9 @@
 }
 .choices {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 380px;
+  gap: 12px;
 }
 .choices label {
   display: flex;
@@ -118,4 +119,35 @@
   .assessment .workbench {
     display: block;
   }
+}
+
+.why {
+  font-size: 0.92rem;
+  margin: 0 0 16px;
+}
+.why p {
+  font-size: 1rem;
+  margin: 10px 0 6px;
+}
+.kind {
+  font-size: 0.84rem;
+  font-weight: 800;
+  display: inline-block;
+  padding: 3px 10px;
+  background: #dfe9e1;
+  margin-right: 14px;
+}
+.kind.duty {
+  background: var(--buff);
+}
+.why a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--green);
+  font-weight: 700;
+}
+.assessment legend {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  line-height: 1.4;
 }

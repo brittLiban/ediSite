@@ -1,71 +1,110 @@
 export const stages = [
-  "Scope and ownership",
-  "Lot and supplier records",
-  "Retrieval and response",
+  "Food and traceability plan",
+  "Records to keep",
+  "Responding to FDA",
 ];
+const scope = "Scope check",
+  required = "Required if covered",
+  practice = "Recommended";
 export const checks = [
   [
-    "Food list review",
-    "Have you compared each product and ingredient in this workflow with the FDA Food Traceability List, including its form?",
-    "List the food and form for each item. Review possible matches with a regulatory advisor before mapping data.",
+    "Food list",
+    "Have you checked whether your food is on the FDA Food Traceability List?",
+    scope,
+    "1.1300",
+    "FSMA 204 covers specific foods and forms. For example, the list includes fresh cucumbers. Check ingredients that remain in a listed form, too.",
+    "Look up your food and its ingredients on the FDA list. Match the form, such as fresh or frozen.",
   ],
   [
     "Exemptions",
-    "Have you documented which exemptions, if any, apply to this operation?",
-    "Ask your advisor to confirm scope and any full or partial exemptions. Record the reasoning and review date.",
-  ],
-  [
-    "Event mapping",
-    "Have you mapped the Critical Tracking Events your team performs for this food?",
-    "Walk one order from intake to dispatch. Label the applicable events and identify the person responsible at each handoff.",
+    "Have you checked whether an exemption applies?",
+    scope,
+    "1.1305",
+    "Some foods and businesses qualify for full or partial exemptions. A listed food alone does not settle coverage.",
+    "Review the FDA exemptions for your food, business and activities with an advisor.",
   ],
   [
     "Traceability plan",
-    "Do staff know where to find your current traceability plan and who owns it?",
-    "Designate a primary contact and backup. Have both locate the plan, record sources and applicable procedures.",
+    "Do you have an up-to-date traceability plan?",
+    required,
+    "1.1315",
+    "The plan must describe how you identify covered foods and where and how you keep records. Other details depend on your operation.",
+    "Document your current procedures. Include lot code assignment procedures and farm maps where applicable.",
   ],
   [
-    "Required fields",
-    "Have you matched the Key Data Elements for each applicable event to fields in your records?",
-    "Build an event-by-field table. List the source document or system, owner and format for each field.",
+    "Point of contact",
+    "Does your plan name a contact for traceability questions?",
+    required,
+    "1.1315",
+    "FDA requires a contact who can answer questions about the plan and records.",
+    "Identify the contact in your plan and keep their details current.",
   ],
   [
-    "Lot identity",
-    "Can you connect a lot code to its source and related records as food moves through your operation?",
-    "Follow one lot from the physical label to its source reference. Check for lost leading zeros and truncated codes.",
+    "Event records",
+    "Do you keep the required details for each step you perform?",
+    required,
+    "1.1325",
+    "FSMA 204 calls these steps Critical Tracking Events. The required details, or Key Data Elements, differ for steps like receiving and shipping.",
+    "Match your activities to sections 1.1325 through 1.1350. Check each required field against a real record.",
   ],
   [
-    "Partner handoffs",
-    "Do you check incoming or outgoing partner records for missing information before accepting the handoff?",
-    "Agree on a sample record with one partner. Try an incomplete record and assign someone to handle the correction.",
+    "Record location",
+    "Does your plan say where each record is stored?",
+    required,
+    "1.1315",
+    "The plan must identify both the location and format of required records, even when they are kept in different systems.",
+    "List each record, its format and its location in the plan. Include any records held by a partner.",
   ],
   [
-    "Quantity reconciliation",
-    "Can you account for quantities and units across receiving, inventory and outbound records where relevant?",
-    "Compare one transaction across systems. Document how case, pallet and unit quantities convert and investigate differences.",
+    "Record protection",
+    "Are your records readable and protected from loss?",
+    required,
+    "1.1455",
+    "FDA allows original paper or electronic records and true copies. They must stay legible and be stored to prevent damage or loss.",
+    "Check paper files and electronic copies for missing or unreadable information. Protect the originals or true copies.",
   ],
   [
-    "Record access",
-    "Can a backup staff member retrieve records when the usual operator is unavailable?",
-    "Ask a second person to retrieve a sample record with their own authorized access. Document unavailable sources.",
+    "Record retention",
+    "Do you keep required records for at least two years?",
+    required,
+    "1.1455",
+    "The general retention period starts when you create or receive the record. Keep the previous plan for two years after updating it.",
+    "Check retention settings and archive previous plans. Review any special rules that apply to your records.",
   ],
   [
-    "Report preparation",
-    "Can you produce a sortable electronic spreadsheet for a targeted request when applicable?",
-    "Test a sample export with your advisor. Confirm that dates sort correctly and that lot codes survive the export.",
+    "FDA requests",
+    "Can you give FDA the requested records within 24 hours?",
+    required,
+    "1.1455",
+    "FDA can agree to another reasonable timeframe. Include the information needed to understand your records.",
+    "Identify who will collect and explain the records. Test retrieval against the FDA timeframe.",
   ],
   [
-    "Timed exercise",
-    "Have you timed a practice trace from an initial request through review of the assembled records?",
-    "Run a mock request for a single lot. Measure elapsed time, missing fields and delays while waiting for partners.",
+    "Sortable spreadsheet",
+    "Can you provide a sortable spreadsheet if FDA requires one?",
+    "Required in some cases",
+    "1.1455",
+    "This applies to certain public health requests. Some businesses are exempt from the spreadsheet format.",
+    "Check whether the spreadsheet rule applies. If it does, test an export and confirm dates and codes sort correctly.",
   ],
   [
-    "Corrective action",
-    "Do you assign and retest issues found during a trace or partner review?",
-    "Give each issue an owner and due date. Repeat the same trace after correction and retain the result.",
+    "Practice trace",
+    "Have you practiced tracing one lot from start to finish?",
+    practice,
+    "",
+    "A practice run can reveal missing links before a real request. FSMA 204 does not require this drill.",
+    "Choose one lot. Follow it through your records and time how long it takes to assemble the information.",
+  ],
+  [
+    "Backup staff",
+    "Can another team member find the records if the main contact is away?",
+    practice,
+    "",
+    "A backup can help you meet the response deadline. The rule does not require a second contact.",
+    "Have a backup operator locate a sample record using their own authorized access.",
   ],
 ] as const;
-export const choices = ["Verified", "Partly", "No", "Unsure"] as const;
+export const choices = ["Yes", "No"] as const;
 export type Answer = (typeof choices)[number];
 export function evaluate(answers: readonly Answer[]) {
   if (
@@ -73,30 +112,32 @@ export function evaluate(answers: readonly Answer[]) {
     checks.some((_, i) => !choices.includes(answers[i]))
   )
     throw Error("Answer every question first.");
-  const items = checks.map(([name, question, action], i) => ({
-    name,
-    question,
-    action,
-    answer: answers[i],
-    stage: stages[Math.floor(i / 4)],
-  }));
-  const verified = answers.filter((x) => x === "Verified").length;
-  const partial = answers.filter((x) => x === "Partly").length;
-  const gaps = items.filter((x) => x.answer !== "Verified");
-  const score = Math.round(((verified + partial * 0.5) * 100) / items.length);
+  const items = checks.map(
+    ([name, question, kind, section, why, action], i) => ({
+      name,
+      question,
+      kind,
+      section,
+      why,
+      action,
+      answer: answers[i],
+      stage: stages[Math.floor(i / 4)],
+    }),
+  );
+  const gaps = items.filter((x) => x.answer === "No");
+  const yes = items.length - gaps.length;
   return {
-    score,
-    verified,
-    partial,
+    score: Math.round((100 * yes) / items.length),
+    yes,
     gaps,
     items,
-    scopeConfirmed: answers[0] === "Verified" && answers[1] === "Verified",
+    scopeConfirmed: answers[0] === "Yes" && answers[1] === "Yes",
   };
 }
 export type Result = ReturnType<typeof evaluate>;
 export const caution =
-  "This self-assessment measures your reported technical practices. It cannot determine whether the rule applies, certify compliance or replace legal advice.";
+  "This checklist cannot determine legal coverage or compliance. Confirm which requirements apply with your regulatory advisor.";
 export const scoring =
-  "Verified earns one point, Partly earns half, and No or Unsure earns zero. All 12 checks have equal weight. Unsure means the practice needs confirmation.";
+  "The score is the percentage of Yes answers across all 12 questions, including recommendations. A No means review this item, not that you violated a rule.";
 export const followUp =
-  "Repeat the exercise with a different supplier or lot and a backup operator. Review the results after any system or partner change.";
+  "Review your answers when your products, suppliers or processes change.";

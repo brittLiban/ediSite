@@ -10,6 +10,7 @@ import {
   followUp,
   type Answer,
 } from "../../lib/readiness";
+import { rule } from "../../lib/regulation";
 import Form from "../contact/form";
 export default function Assessment() {
   const [step, move] = useState(0),
@@ -50,7 +51,7 @@ export default function Assessment() {
         <p>
           {result
             ? scoring
-            : "Only mark Verified if you can show a current record or test. If a practice may not apply, choose Unsure and review it with your advisor."}
+            : "Choose Yes if you can confirm it. Choose No if you need to check. A No flags an item for review."}
         </p>
         <p>Your answers stay in this tab. Refreshing clears them.</p>
       </aside>
@@ -61,9 +62,7 @@ export default function Assessment() {
         {result ? (
           <>
             <p>
-              <strong>
-                {result.verified} of 12 practices verified by you.
-              </strong>{" "}
+              <strong>You answered Yes to {result.yes} of 12 questions.</strong>{" "}
               {result.gaps.length} to review.
             </p>
             <p>{caution}</p>
@@ -124,11 +123,11 @@ export default function Assessment() {
             {result.gaps.length === 0 ? (
               <p>{followUp}</p>
             ) : (
-              result.gaps.map(({ name, answer, action }, i) => (
+              result.gaps.map(({ name, kind, action }, i) => (
                 <div className="finding" key={name}>
                   <small>
                     {i === 0 ? "Start here" : i < 3 ? "Next" : "Follow-up"} /{" "}
-                    {answer}
+                    {kind}
                   </small>
                   <h3>{name}</h3>
                   <p>{action}</p>
@@ -144,7 +143,7 @@ export default function Assessment() {
               <Form
                 food
                 summary={
-                  "Technical readiness " +
+                  "Yes answers across all checks: " +
                   result.score +
                   "%. " +
                   (result.gaps.length
@@ -165,35 +164,79 @@ export default function Assessment() {
               go(step + 1);
             }}
           >
-            {checks.slice(step * 4, step * 4 + 4).map(([name, q], i) => {
-              const index = step * 4 + i;
-              return (
-                <fieldset key={name}>
-                  <legend>
-                    {index + 1}. {q}
-                  </legend>
-                  <div className="choices">
-                    {choices.map((c) => (
-                      <label key={c}>
-                        <input
-                          required
-                          type="radio"
-                          name={"practice" + index}
-                          value={c}
-                          checked={answers[index] === c}
-                          onChange={() => {
-                            const next = answers.slice();
-                            next[index] = c;
-                            set(next);
-                          }}
-                        />
-                        {c}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              );
-            })}
+            {checks
+              .slice(step * 4, step * 4 + 4)
+              .map(([name, q, kind, section, why], i) => {
+                const index = step * 4 + i;
+                return (
+                  <fieldset key={name} aria-describedby={"why-" + index}>
+                    <legend>
+                      {index + 1}. {q}
+                    </legend>
+                    <div className="why" id={"why-" + index}>
+                      <span
+                        className={
+                          "kind " + (kind.startsWith("Required") ? "duty" : "")
+                        }
+                      >
+                        {kind}
+                      </span>
+                      {section && (
+                        <a
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={
+                            "https://www.ecfr.gov/current/title-21/section-" +
+                            section
+                          }
+                        >
+                          {index === 4 ? "§§ 1.1325–1.1350" : "§ " + section} ↗
+                        </a>
+                      )}
+                      <p>{why}</p>
+                      {index === 0 && (
+                        <a
+                          href={rule.list}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Open the FDA Food Traceability List ↗
+                        </a>
+                      )}
+                      {index === 1 && (
+                        <a
+                          href={
+                            "https://www.ecfr.gov/current/title-21/section-1.1305"
+                          }
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Review FDA exemptions ↗
+                        </a>
+                      )}
+                    </div>
+                    <div className="choices">
+                      {choices.map((c) => (
+                        <label key={c}>
+                          <input
+                            required
+                            type="radio"
+                            name={"practice" + index}
+                            value={c}
+                            checked={answers[index] === c}
+                            onChange={() => {
+                              const next = answers.slice();
+                              next[index] = c;
+                              set(next);
+                            }}
+                          />
+                          {c}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                );
+              })}
             <div className="controls">
               {step > 0 && (
                 <button

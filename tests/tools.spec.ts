@@ -14,10 +14,18 @@ test("private answers, downloadable action plan and opt-in", async ({
   await page.goto("/fsma-204-assessment");
   await page.getByText("Continue →").click();
   await expect(
-    page.getByText("1. Have you compared", { exact: false }),
+    page.getByText("1. Have you checked", { exact: false }),
   ).toBeVisible();
+  await expect(
+    page
+      .locator("fieldset")
+      .first()
+      .getByRole("link", { name: /FDA Food Traceability List/ }),
+  ).toHaveAttribute("href", /fda.gov.*food-traceability-list$/);
   for (let i = 0; i < 3; i++) {
-    for (const [j, label] of ["Verified", "Partly", "Unsure", "No"].entries())
+    await expect(page.locator("fieldset .kind")).toHaveCount(4);
+    await expect(page.getByRole("radio")).toHaveCount(8);
+    for (const [j, label] of ["Yes", "No", "Yes", "No"].entries())
       await page
         .locator("fieldset")
         .nth(j)
@@ -27,7 +35,7 @@ test("private answers, downloadable action plan and opt-in", async ({
       .getByRole("button", { name: i === 2 ? "See my results" : "Continue →" })
       .click();
   }
-  await expect(page.locator(".metric")).toHaveText("38%");
+  await expect(page.locator(".metric")).toHaveText("50%");
   await expect(page.locator(".consult input[type=checkbox]")).not.toBeChecked();
   expect(sent).toBe(0);
   const download = page.waitForEvent("download", { timeout: 10000 });
@@ -64,10 +72,12 @@ test("private answers, downloadable action plan and opt-in", async ({
   expect(payloads[0]).toBe("Test request");
   await page.locator(".consult input[type=checkbox]").check();
   await page.getByRole("button", { name: "Request consultation" }).click();
-  await expect.poll(() => payloads[1]).toContain("Technical readiness 38%");
+  await expect
+    .poll(() => payloads[1])
+    .toContain("Yes answers across all checks: 50%");
   await page.getByText("Edit answers").click();
   await expect(
-    page.locator("fieldset").first().getByLabel("Verified"),
+    page.locator("fieldset").first().getByLabel("Yes"),
   ).toBeChecked();
 });
 test("shipment comparison and sample PDF", async ({ page, request }) => {

@@ -12,8 +12,14 @@ export default function Readiness() {
       </nav>
       <h1>Free FSMA 204 readiness checker</h1>
       <p>
-        Choose one food, facility and workflow. Answer 12 questions to get a
-        technical readiness score and a PDF action plan. No email required.
+        FSMA 204 is the FDA’s food traceability rule. It requires certain
+        businesses to keep extra records so food can be traced during an
+        outbreak.
+      </p>
+      <p>
+        Pick one food at one facility. Answer 12 Yes or No questions to get a
+        free PDF action plan. If your food is outside the rule or fully exempt,
+        you can stop after checking coverage.
       </p>
       <noscript>
         Enable JavaScript for scoring or use the{" "}

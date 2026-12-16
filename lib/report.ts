@@ -1,5 +1,11 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { caution, scoring, followUp, stages, type Result } from "./readiness.ts";
+import {
+  caution,
+  scoring,
+  followUp,
+  stages,
+  type Result,
+} from "./readiness.ts";
 export async function makeReport(result: Result) {
   const pdf = await PDFDocument.create();
   pdf.setTitle("Hawva | FSMA 204 technical readiness");
@@ -34,11 +40,11 @@ export async function makeReport(result: Result) {
     write(stage, 23, true);
     y -= 6;
     write(
-      "Overall score " +
+      "Yes answers " +
         result.score +
         "%    /    " +
-        result.verified +
-        " of 12 verified    /    " +
+        result.yes +
+        " of 12    /    " +
         result.gaps.length +
         " to review",
       13,
@@ -57,10 +63,19 @@ export async function makeReport(result: Result) {
     );
     y -= 17;
     for (const item of result.items.filter((x) => x.stage === stage)) {
-      write(item.name + "  /  " + item.answer, 13, true);
+      write(
+        item.name +
+          "  /  " +
+          item.answer +
+          "  /  " +
+          item.kind +
+          (item.section ? "  /  Sec. " + item.section : ""),
+        11,
+        true,
+      );
       write(item.question, 10);
       write(
-        (item.answer === "Verified" ? "Keep testing: " : "Next step: ") +
+        (item.answer === "Yes" ? "Keep testing: " : "Next step: ") +
           item.action,
         11,
       );

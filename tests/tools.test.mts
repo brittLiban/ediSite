@@ -35,12 +35,16 @@ test("reject invalid scenarios", () => {
 });
 test("scores incomplete or mixed evidence conservatively", () => {
   assert.throws(() => evaluate([]));
-  assert.equal(evaluate(Array(12).fill("Partly")).score, 50);
-  assert.equal(evaluate(Array(12).fill("Verified")).gaps.length, 0);
-  assert.equal(evaluate(Array(12).fill("Unsure")).scopeConfirmed, false);
+  assert.throws(() => evaluate(Array(12).fill("Unsure")));
+  assert.equal(
+    evaluate(Array(6).fill("Yes").concat(Array(6).fill("No"))).score,
+    50,
+  );
+  assert.equal(evaluate(Array(12).fill("Yes")).gaps.length, 0);
+  assert.equal(evaluate(Array(12).fill("No")).scopeConfirmed, false);
 });
 test("generate all pages for each answer pattern", async () => {
-  for (const a of ["Verified", "Partly", "Unsure", "No"])
+  for (const a of ["Yes", "No"])
     assert.equal(
       (
         await PDFDocument.load(await makeReport(evaluate(Array(12).fill(a))))
